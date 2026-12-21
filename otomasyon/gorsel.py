@@ -19,7 +19,7 @@ async def main(src, out, w, kare):
                 break
             except Exception:
                 continue
-        h = 1080 if kare else 1000
+        h = 1080 if kare else 200
         pg = await b.new_page(viewport={"width": 1080 if kare else w, "height": h}, device_scale_factor=2)
         await pg.goto(Path(src).resolve().as_uri())
         await pg.wait_for_timeout(400)
