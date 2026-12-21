@@ -131,7 +131,7 @@ def hh_ekle(s, d, img, baslik, en):
     a = s.index(f'<div id="{kid}"')
     ul = re.compile(r'<ul style="list-style:none;margin:0;padding:0;font-size:15px">(.*?)</ul>', re.S)
     m = ul.search(s, a)
-    tarih_txt = tr_tarih(d)  # bu blokta iki dilde de gg.aa.yyyy kullanılıyor
+    tarih_txt = en_tarih(d) if en else tr_tarih(d)
     lis = LI_RE.findall(m.group(1))
     kalan, eski = [], []
     for li in lis:

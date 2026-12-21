@@ -9,6 +9,7 @@ Bu dosya, Prof. Dr. Ekrem Kara'nın akademik sitesini (karadr79/prof.dr.ekremkar
 - Kaynak önceliği: güncel kılavuz (KDIGO, ERA, ASN, ESC/ESH, ADA vb.) → NEJM, Lancet, JAMA, JASN, Kidney Int, NDT, AJKD, CJASN, CKJ; son 5 yıl öncelikli. Preprint (medRxiv/bioRxiv) kullanılmaz.
 - PubMed bağlayıcısı varsa onu kullan; yoksa web araması. Künyeyi (yazar, dergi, yıl, PMID/DOI) yayın sayfasından doğrula.
 - Tekrar yok: yeni konu seçmeden önce `index.html` içindeki başlıkları tara (Güncel listesi ve arşiv). Son 6 ayda işlenmiş bir konuyu yeniden işleme.
+- İngilizce başlıklar (`--en`): Türkçeden kelimesi kelimesine çeviri değil, anadil düzeyinde akademik İngilizce. Amerikan yazımı (hemodialysis, anemia, center), yalnızca ilk harf büyük; terimler KDIGO ile uyumlu. Ad daima "Prof. Dr. Ekrem Kara".
 - Hasta materyali jargonsuz, kısa cümleli ve doğru olur; tanı/tedavi önerisi değil bilgilendirmedir.
 
 ## 2. Görsel kimlik
