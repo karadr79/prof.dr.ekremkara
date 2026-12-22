@@ -323,7 +323,7 @@ ol.ra li::before{content:counter(r);display:block;font-family:"Source Serif 4",G
 
 
 /* Öne çıkan video sunum */
-.talkvid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin:8px 0 36px;padding:clamp(14px,2vw,22px);background:var(--card);border:1px solid var(--line);border-radius:16px}
+.talkvid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin:24px 0 28px;padding:clamp(14px,2vw,22px);background:var(--card);border:1px solid var(--line);border-radius:16px}
 .talkvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000}
 .talkvid figcaption{display:flex;flex-direction:column;gap:8px}
 .tv-k{color:var(--accent);font-weight:600;font-size:14px}
