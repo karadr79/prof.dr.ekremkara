@@ -17,14 +17,14 @@ Bu dosya, Prof. Dr. Ekrem Kara'nın akademik sitesini (karadr79/prof.dr.ekremkar
 Örnekler (aynı tarzı sürdür):
 - Asistan kartı: `img/son/asistan-karti-2026-12-14.png`
 - Hasta eğitimi (soru-cevap): `img/hasta-son.png`
-- Günün çalışması infografiği: `otomasyon/ornek-gunun.png` (yatay-kare düzen; HTML şablonu `otomasyon/sablon-gunun.html`). Eski dikey örnek `img/lit/gunun-2026-12-10.png` artık kullanılmaz.
+- Günün çalışması infografiği: `otomasyon/ornek-gunun.png` (9:16 Instagram hikâyesi düzeni; HTML şablonu `otomasyon/sablon-gunun.html`). Eski dikey örnek `img/lit/gunun-2026-12-10.png` artık kullanılmaz.
 - Haftanın öne çıkanları: `img/lit/haftalik-2026-12-11.jpg`
 - Haftalık hasta bilgilendirme (kare): `img/haftalik-hasta/2026-12-14-diyaliz.png`
 
 Kurallar:
 - Kartı tek dosyalık HTML olarak yaz, `python3 otomasyon/gorsel.py kart.html ÇIKTI.png` ile PNG'ye çevir (genişlik 800 CSS px → 1600 px). Haftalık hasta görselleri için `--kare` (2160×2160 px).
 - Yazı tipi: sistemdeki "Inter" (başlıklarda 700–800). Dış yazı tipi veya görsel bağlantısı kullanma.
-- Günün çalışması kartı geniş ve kısa olur (kullanıcı isteği, 22.12.2026): genişlik 1200 CSS px (`--genislik 1200` → 2400 px), yükseklik en fazla ~1250 CSS px (oran yaklaşık 1:1). Düzen: üstte başlık solda, temel sayılar sağda dikey üç kutu; PICO kutuları 2×2 ızgara; altta solda ana bulgu (orman grafiği/tablo), sağda klinik anlam ve sınırlılık; imza tek satır. `otomasyon/sablon-gunun.html` dosyasını kopyalayıp içeriği değiştirerek başla.
+- Günün çalışması kartı Instagram hikâyesi formatındadır (kullanıcı isteği, 22.12.2026; kare değil): sabit 1080×1920 CSS px (9:16), `python3 otomasyon/gorsel.py kart.html ÇIKTI.png --hikaye` → 2160×3840 px. İçerik 1920 px'i aşarsa betik hata verir; yazı tipini küçültmek yerine metni kısalt (gövde ≥18 CSS px). Düzen: başlık tam genişlik, altında üç sayı kutusu yan yana; PICO kutuları 2×2; ana bulgu (orman grafiği/tablo) tam genişlik ve kalan boşluğu doldurur; klinik anlam ve sınırlılık yan yana; künye; imza. `otomasyon/sablon-gunun.html` dosyasını kopyalayıp içeriği değiştirerek başla.
 - Okunabilirlik: gövde metni en az 15 CSS px; kartın tamamı tek ekranda telefonla okunabilir olmalı. Taşan/kesilen metin olmamalı; PNG'yi oluşturduktan sonra görüntüyü açıp kontrol et.
 - İmza bloğu (asistan ve literatür kartlarında altta, ortalı):
   "Prof. Dr. Ekrem KARA" / "İç Hastalıkları ve Nefroloji Uzmanı" / "RTEÜ Tıp Fakültesi · Nefroloji Bilim Dalı".
