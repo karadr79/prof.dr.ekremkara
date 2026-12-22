@@ -411,39 +411,6 @@ document.addEventListener('touchend',end,{passive:true});document.addEventListen
 <script>document.querySelectorAll('.more').forEach(function(b){b.addEventListener('click',function(){var l=b.previousElementSibling;var o=l.classList.toggle('open');b.textContent=o?b.dataset.b:b.dataset.a;if(!o)l.scrollIntoView({block:'nearest'});});});</script>
 <script>
 (function(){
-  var L=document.documentElement.lang==='en';
-  var T=L?{zoom:'Enlarge',save:'Save',close:'Close'}:{zoom:'Büyüt',save:'Kaydet',close:'Kapat'};
-  function setup(a){
-    if(a.dataset.ready) return; a.dataset.ready='1';
-    a.textContent=T.save;
-    var src=a.getAttribute('data-src')||a.href;
-    var z=document.createElement('button'); z.type='button'; z.className='dl dlz'; z.textContent=T.zoom;
-    z.style.cssText='margin-right:8px;cursor:pointer;font-family:inherit;background:#fff;color:#D0202E;border:1px solid #D0202E';
-    z.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();viewer(src);});
-    a.parentNode.insertBefore(z,a);
-  }
-  function all(){document.querySelectorAll('a.dl').forEach(setup);}
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',all); else all();
-  var box=null;
-  function viewer(src){
-    if(!box){
-      box=document.createElement('div'); box.setAttribute('role','dialog');
-      box.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:16px;gap:12px';
-      var c=document.createElement('button'); c.type='button'; c.textContent=T.close;
-      c.style.cssText='background:#fff;color:#111;border:0;padding:10px 18px;border-radius:10px;font:600 15px system-ui;cursor:pointer';
-      c.addEventListener('click',function(){box.style.display='none';});
-      var im=document.createElement('img'); im.className='vimg'; im.alt='';
-      im.style.cssText='max-width:100%;height:auto;border-radius:8px;background:#fff';
-      box.appendChild(c); box.appendChild(im);
-      box.addEventListener('click',function(e){if(e.target===box) box.style.display='none';});
-      document.body.appendChild(box);
-    }
-    box.querySelector('.vimg').src=src; box.style.display='flex'; box.scrollTop=0;
-  }
-})();
-</script>
-<script>
-(function(){
 var ad=document.querySelector('.tb-ad'),h=document.querySelector('h1');if(!ad||!h)return;
 if(!('IntersectionObserver' in window)){ad.classList.add('on');return;}
 new IntersectionObserver(function(e){ad.classList.toggle('on',!e[0].isIntersecting);},{rootMargin:'-60px 0px 0px 0px'}).observe(h);
@@ -454,5 +421,6 @@ new IntersectionObserver(function(e){ad.classList.toggle('on',!e[0].isIntersecti
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id));}});},{rootMargin:'-45% 0px -50% 0px'});S.forEach(x=>io.observe(x));}}
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script src="site.js" defer></script>
 </body>
 </html>
