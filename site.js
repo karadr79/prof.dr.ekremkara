@@ -1,5 +1,6 @@
 /* Kart görselleri: büyüt, yakınlaştır, kaydet. Güncel içerikler ve arşivdeki tüm kartlar için. */
 (function () {
+  (function(){if(document.getElementById('iv-css'))return;var st=document.createElement('style');st.id='iv-css';st.textContent='/* Kart görselleri: büyüt ve kaydet */ .ab img.aimg{cursor:zoom-in;transition:box-shadow .2s} .ab img.aimg:hover{box-shadow:0 8px 28px rgba(30,45,70,.18)} .itools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px} .it-b,.iv-b{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;text-decoration:none} .it-b:hover{background:var(--accent);color:var(--on);text-decoration:none} .it-b svg,.iv-b svg,.iv-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none} :is(#guncel,#current) .it-b{color:var(--accent)} html.iv-open{overflow:hidden} .iv{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:#0d131c} .iv.on{display:flex} .iv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px clamp(12px,3vw,24px);background:rgba(12,18,28,.75);border-bottom:1px solid rgba(255,255,255,.08)} .iv-cap{margin:0;color:#e6ecf3;font-size:14.5px;line-height:1.4;flex:1 1 280px} .iv-act{display:flex;flex-wrap:wrap;gap:8px} .iv-b{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff} .iv-b:hover{background:#fff;color:#1d2733;text-decoration:none} .iv-stage{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:16px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom} .iv-img{display:block;max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;margin:auto;border-radius:8px;background:#fff;cursor:zoom-in;box-shadow:0 20px 60px rgba(0,0,0,.5)} .iv.full .iv-img{max-width:none;max-height:none;cursor:zoom-out} .iv-nav{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer} .iv-nav:hover{background:#fff;color:#1d2733} .iv-p{left:12px}.iv-n{right:12px} .iv-nav[hidden]{display:none} .iv.on .iv-img{animation:ivin .22s ease-out} @keyframes ivin{from{opacity:0;transform:scale(.9)}} @media (prefers-reduced-motion:reduce){.iv.on .iv-img{animation:none}} .iv-hint{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;color:rgba(255,255,255,.55);font-size:13px;pointer-events:none} @media (max-width:640px){.iv-b span{display:none}.iv-b{padding:0 12px}.iv-nav{top:auto;bottom:40px;margin:0}.iv-cap{font-size:13.5px}}  /* Açılan kart satırın tamamını kaplasın, görsel okunur büyüklükte görünsün */ :is(#guncel,#current)>.wrap>ul>li:has(details[open]),:is(#haftalik-hasta,#weekly-patient)>ul>li:has(details[open]){grid-column:1/-1} :is(#guncel,#current) li details[open] .aimg{max-width:min(100%,560px)!important} ';document.head.appendChild(st);})();
   var EN = document.documentElement.lang === 'en';
   var T = EN
     ? { zoom: 'Enlarge', save: 'Save', open: 'Open in new tab', close: 'Close', fit: 'Fit to screen', full: 'Actual size', prev: 'Previous', next: 'Next', hint: 'Tap the image to zoom' }
@@ -110,12 +111,12 @@
     show(list.indexOf(img));
     box.classList.add('on');
     document.documentElement.classList.add('iv-open');
-    box.querySelector('.iv-x').focus();
+    box.querySelector('.iv-x').focus({ preventScroll: true });
   }
   function close() {
     box.classList.remove('on');
     document.documentElement.classList.remove('iv-open');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
   /* Her kartın altına Büyüt ve Kaydet düğmeleri */
