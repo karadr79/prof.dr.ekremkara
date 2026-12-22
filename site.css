@@ -321,3 +321,12 @@ ol.ra li::before{content:counter(r);display:block;font-family:"Source Serif 4",G
 #talks .wrap>p{padding:14px 0 0;border-top:1px solid var(--line)}
 #talks h3{font-size:17px!important;color:var(--accent)}
 
+
+/* Öne çıkan video sunum */
+.talkvid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin:8px 0 36px;padding:clamp(14px,2vw,22px);background:var(--card);border:1px solid var(--line);border-radius:16px}
+.talkvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000}
+.talkvid figcaption{display:flex;flex-direction:column;gap:8px}
+.tv-k{color:var(--accent);font-weight:600;font-size:14px}
+.tv-t{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.25;font-weight:600;color:var(--ink)}
+.tv-d{color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:820px){.talkvid{grid-template-columns:1fr}}
