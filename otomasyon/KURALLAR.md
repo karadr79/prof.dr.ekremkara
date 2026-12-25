@@ -18,11 +18,12 @@ Bu dosya, Prof. Dr. Ekrem Kara'nın akademik sitesini (karadr79/prof.dr.ekremkar
 - Asistan kartı: `img/son/asistan-karti-2026-12-14.png`
 - Hasta eğitimi (soru-cevap): `img/hasta-son.png`
 - Günün çalışması infografiği: `otomasyon/ornek-gunun.png` (9:16 Instagram hikâyesi düzeni; HTML şablonu `otomasyon/sablon-gunun.html`). Eski dikey örnek `img/lit/gunun-2026-12-10.png` artık kullanılmaz.
-- Haftanın öne çıkanları: `img/lit/haftalik-2026-12-11.jpg`
+- Haftanın öne çıkanları: `img/lit/haftalik-2026-12-25.png` (9:16; eski uzun dikey `haftalik-2026-12-11.jpg` artık kullanılmaz)
 - Haftalık hasta bilgilendirme (kare): `img/haftalik-hasta/2026-12-14-diyaliz.png`
 
 Kurallar:
-- Kartı tek dosyalık HTML olarak yaz, `python3 otomasyon/gorsel.py kart.html ÇIKTI.png` ile PNG'ye çevir (genişlik 800 CSS px → 1600 px). Haftalık hasta görselleri için `--kare` (2160×2160 px).
+- TÜM PNG görseller Instagram hikâyesine sığacak boyutta olur (kullanıcı isteği, 25.12.2026): sabit 1080×1920 CSS px (9:16), `python3 otomasyon/gorsel.py kart.html ÇIKTI.png --hikaye` → 2160×3840 px. Uzun dikey (`--genislik`) veya kare (`--kare`) çıktı üretme. İçerik taşarsa yazıyı küçültme, metni kısalt (gövde ≥18, başlık ≥24 CSS px). Haftanın öne çıkanları örneği: `img/lit/haftalik-2026-12-25.png` (çalışma başına: tasarım etiketi, soru biçiminde başlık, renkli ana bulgu satırı, tek satır özet, "Klinik mesaj", PMID).
+- Kartı tek dosyalık HTML olarak yaz ve yukarıdaki komutla PNG'ye çevir.
 - Yazı tipi: sistemdeki "Inter" (başlıklarda 700–800). Dış yazı tipi veya görsel bağlantısı kullanma.
 - Günün çalışması kartı Instagram hikâyesi formatındadır (kullanıcı isteği, 22.12.2026; kare değil): sabit 1080×1920 CSS px (9:16), `python3 otomasyon/gorsel.py kart.html ÇIKTI.png --hikaye` → 2160×3840 px. İçerik 1920 px'i aşarsa betik hata verir; yazı tipini küçültmek yerine metni kısalt (vurgulu bölümler ≥19, ikincil kutular ≥16 CSS px). Vurgu üç bölümdedir (kullanıcı isteği): ÇALIŞMANIN AMACI (tam genişlik, büyük ve kalın), ANA BULGU (anahtar sayılar kalın ve renkli; orman grafiği/tablo) ve LİTERATÜRE VE KLİNİĞE KATKI (tam genişlik; "Literatüre katkı" ve "Kliniğe katkı" iki sütun). Düzen sırası: başlık; üç sayı kutusu; amaç; küçük PICO kutuları (popülasyon, maruziyet, sonlanım; üç sütun); ana bulgu (kalan boşluğu doldurur); literatüre ve kliniğe katkı; tek satırlık sınırlılık; künye; imza. Kliniğe katkıda istatistiksel ve klinik anlamlılığı ayır. `otomasyon/sablon-gunun.html` dosyasını kopyalayıp içeriği değiştirerek başla.
 - Okunabilirlik: gövde metni en az 15 CSS px; kartın tamamı tek ekranda telefonla okunabilir olmalı. Taşan/kesilen metin olmamalı; PNG'yi oluşturduktan sonra görüntüyü açıp kontrol et.
