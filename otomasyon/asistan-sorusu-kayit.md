@@ -6,3 +6,4 @@ Biçim: `YYYY-AA-GG | alan | konu` (cevap yazılmaz). Son 60 iş gününde sorul
 2026-12-23 | glomerüler hastalıklar | PLA2R-ilişkili membranöz nefropatide hızlı eGFR kaybı: risk sınıflaması ve immünsüpresif tedavi seçimi
 2026-12-24 | diyaliz | periton diyalizinde UF yetersizliği: PET ve sodyum çukuru yorumu, reçete değişikliği
 2026-12-25 | nakil | biyopsiyle kanıtlanmış BKPyV nefropatisinde tübülit-TCMR ayrımı ve immünsüpresyon azaltım stratejisi
+2026-12-28 | hipertansiyon | primer aldosteronizmde ilaç altında tarama yorumu, süpresyon testi gereksinimi ve lateralizasyon (cerrahi öncesi alt tip ayrımı)
