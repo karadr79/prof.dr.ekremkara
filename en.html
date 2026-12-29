@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="site.css?v=20261222d">
+<link rel="stylesheet" href="site.css?v=20261229a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
@@ -88,6 +88,8 @@
 </ul>
 <p class="note sans">Last updated: 29 Dec 2026</p>
 <!-- teaching-latest:end -->
+<aside class="ncban"><img src="img/nephcase.jpg" alt="" width="1600" height="1000" loading="lazy"><div><p class="nb-k">New</p><p class="nb-t">NephCase: a nephrology case simulator with 220 virtual patients</p><p class="nb-d">For residents; 9 rotations, guideline-based feedback.</p></div><p class="nb-a"><a href="#nephcase">Details</a><a class="go" href="https://karadr79.github.io/NephCase/">Open the app</a></p></aside>
+
 <figure class="talkvid">
 <video controls preload="metadata" playsinline width="1280" height="720" poster="img/video/krm-bobrek-klinik-kanitlar.jpg"><source src="img/video/krm-bobrek-klinik-kanitlar.mp4" type="video/mp4"></video>
 <figcaption><span class="tv-k">Video lecture (in Turkish, 6 min 43 s)</span><span class="tv-t">The silent signal of the kidney: clinical evidence in cardiovascular-renal-metabolic health</span><span class="tv-d">Kidney session of the seminar “Guideline-based holistic approach to cardiovascular-renal-hepatic-metabolic health” (2026): screening with eGFR and UACR, KDIGO risk staging, lifestyle targets and evidence-based kidney-protective therapy. 33 slides.</span></figcaption>
@@ -270,6 +272,12 @@
 <h2>Clinical tools and education</h2>
 <p>I have developed eight clinical reference apps for residents, students, and colleagues, covering nephrology consultation, CKD, dialysis, vaccination, transplantation, clinical nutrition, and physical examination. My regular teaching output includes topic-based cards for residents, a weekday digest of new research from leading nephrology and general medical journals, and question-and-answer cards for patients.</p>
 <p>I teach in both the medical and associate degree programs. My lectures cover renal physiology, the signs and symptoms of kidney disease, hematuria and proteinuria, fluid, electrolyte, and acid–base disorders, AKI, CKD, glomerulonephritis, and essential and renovascular hypertension. Our fourth-year internal medicine clerkship was cited as an example of good practice in an accreditation review.</p><details class="ai" style="margin-top:4px"><summary style="padding:4px 0;font-size:13.5px">View accreditation feedback</summary><div class="ab" style="padding-left:0"><img class="aimg" src="img/yeni/donem4-akreditasyon-geri-bildirimi.png" alt="Accreditation feedback on the fourth-year internal medicine clerkship" loading="lazy" decoding="async" width="1080" height="1350" style="max-width:480px"><a class="dl" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&amp;id=1JWDP6wvfV3cFTkjZ4mTfLszV6TN5K6Mq" data-src="img/yeni/donem4-akreditasyon-geri-bildirimi.png" data-name="donem4-akreditasyon-geri-bildirimi.png">Download</a></div></details>
+<article class="feat" id="nephcase">
+<a class="feat-img" href="https://karadr79.github.io/NephCase/"><img src="img/nephcase.jpg" alt="NephCase start screen: a three-dimensional virtual hospital" width="1600" height="1000" loading="lazy"></a>
+<div class="feat-t"><p class="feat-k">New · Case simulation</p><h3>NephCase: a virtual patient simulator for residents</h3><p class="feat-l">A nephrology rotation in a virtual hospital. You talk to the patient, examine, order tests, calculate doses and decide; every step comes with guideline-based feedback.</p><ul class="feat-s"><li><b>220</b><span>virtual patients</span></li><li><b>9</b><span>rotations</span></li><li><b>3</b><span>difficulty levels</span></li><li><b>42</b><span>end-of-case readings</span></li></ul><p class="feat-cta"><a class="go" href="https://karadr79.github.io/NephCase/">Open NephCase</a></p></div>
+<ul class="feat-f"><li><h4>Realistic case flow</h4><p>History, examination, laboratory, imaging, dosing and decision steps; close-up examination findings, synthesised auscultation, ECG/monitor and a navigable urine-sediment microscope.</p></li><li><h4>Decisions have consequences</h4><p>A wrong or delayed decision makes the patient deteriorate along a case-specific course; the right step brings recovery.</p></li><li><h4>Evidence-based feedback</h4><p>Each decision is explained against KDIGO and related guidelines; at the end only the reading and references relevant to that case are shown.</p></li><li><h4>Lasting learning</h4><p>Difficult decisions return by spaced repetition (1, 3, 7 and 21 days); teaching mode is on by default.</p></li><li><h4>Nine rotations</h4><p>Ward, on-call, consultation, outpatient clinic, glomerulonephritis clinic, haemodialysis, peritoneal dialysis, transplantation and intensive care.</p></li><li><h4>On every device</h4><p>Installs as an app on phone, tablet and computer and remembers progress; separate resident, specialist/faculty and administrator sign-in.</p></li></ul>
+<p class="feat-n">For education only; patients are fictional and the content does not replace clinical judgement. Turkish interface. © 2026 Prof. Ekrem Kara.</p>
+</article>
 <h3 id="clinical-tools" style="margin:36px 0 6px;font-size:22px">Clinical tools</h3>
 <p class="note" style="margin:0 0 16px">Web apps based on current guidelines that also work offline. The interface is in Turkish. They are designed to support clinical judgment, not to replace it.</p>
 <ul class="apps">
@@ -363,6 +371,6 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 <script>document.querySelectorAll('.more').forEach(function(b){b.addEventListener('click',function(){var l=b.previousElementSibling;var o=l.classList.toggle('open');b.textContent=o?b.dataset.b:b.dataset.a;if(!o)l.scrollIntoView({block:'nearest'});});});</script>
-<script src="site.js?v=20261222d" defer></script>
+<script src="site.js?v=20261229a" defer></script>
 </body>
 </html>
