@@ -142,3 +142,37 @@
   function all() { document.querySelectorAll('.ab img.aimg').forEach(setup); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
 })();
+
+/* Türkçe heceleme: iki yana yaslı metinde boşluklar açılmasın diye uzun kelimelere yumuşak tire eklenir.
+   Türkçe hece kuralı: ünlüden önceki tek ünsüz yeni heceyi başlatır (ka-lem, an-ne, Türk-çe). */
+(function () {
+  if ((document.documentElement.lang || '').slice(0, 2) !== 'tr') return;
+  var V = 'aeıioöuüâîûAEIİOÖUÜÂÎÛ', SHY = '\u00AD';
+  function isV(c) { return V.indexOf(c) >= 0; }
+  function isL(c) { return /[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]/.test(c); }
+  function heceler(w) {
+    if (w.length < 8 || /[A-ZÇĞİÖŞÜ]{2}/.test(w)) return w;
+    var out = '', last = 0;
+    for (var i = 1; i < w.length - 1; i++) {
+      // i: ünsüz, i+1: ünlü, öncesinde en az bir harf → i'den önce böl
+      if (!isV(w[i]) && isL(w[i]) && isV(w[i + 1])) {
+        if (i - last >= 2 && i >= 3 && w.length - i >= 3) { out += w.slice(last, i) + SHY; last = i; }
+      }
+    }
+    return out + w.slice(last);
+  }
+  var SEC = '.sec p,.sec dd,.sec li,.sec figcaption span,#guncel p,footer p';
+  var NO = '.lab,.kicker,.tagh,.pills,.tags,.chips,.fn,.src,.legend,.jl,.cv .y,.talks .y,.feat-s,.feat-k,.tv-k,.tv-t,.nb-k,.nb-t,.nb-a,.itools,.more,.sel .jr,a.go,.al,.tnav,.sb,code,pre';
+  function isle(el) {
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      if (!t.nodeValue || t.nodeValue.length < 8) return;
+      var p = t.parentElement; if (p && p.closest(NO)) return;
+      if (/https?:|www\.|@/.test(t.nodeValue)) return;
+      t.nodeValue = t.nodeValue.replace(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]{8,}/g, heceler);
+    });
+  }
+  function hepsi() { document.querySelectorAll(SEC).forEach(function (el) { if (!el.closest(NO)) isle(el); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hepsi); else hepsi();
+})();

@@ -165,7 +165,7 @@ details.ai{margin-top:8px!important}
 .area dd{margin:0}
 .refs a{color:var(--ink);border-bottom:1px solid var(--line)}
 .refs a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
-.proj{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:36px}
+.proj{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:36px}
 .proj>div{padding:22px;border-top:3px solid var(--accent)}
 .proj h4{color:var(--ink)}
 .proj p{margin:0;color:var(--muted);font-size:15px}
@@ -360,3 +360,14 @@ ol.ra li::before{content:counter(r);display:block;font-family:"Source Serif 4",G
 :is(#guncel,#current) .ncban .go{color:var(--on)}
 :is(#guncel,#current) .ncban a:not(.go){color:var(--accent)}
 @media (max-width:700px){.ncban{grid-template-columns:96px minmax(0,1fr)}.ncban img{width:96px;height:60px}.nb-a{grid-column:1/-1}}
+
+/* İki yana yaslı metin: paragraflar ve açıklama metinleri */
+.sec p,.sec dd,.sec li,.sec figcaption span,:is(#guncel,#current) p,footer p,.intro,.lead{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3;text-wrap:pretty}
+/* Kısa etiketler, başlıklar, düğmeler ve rakamlar sola hizalı kalır */
+.lab,.kicker,.tagh,.pills,.pills a,.tags li,.chips li,.fn,.src,.tez-say,.tez-y,.tez-a,.legend,.jl li,.cv .y,.talks .y,.feat-k,.feat-s li,.feat-cta,.feat-n,.tv-k,.tv-t,.nb-k,.nb-t,.nb-a,.itools,.more,.sel .jr,
+:is(#guncel,#current)>.wrap>ul>li,:is(#haftalik-hasta,#weekly-patient)>ul>li,.al li,.cvbox,.sb nav a,.tnav a,.lead.c{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.sec h1,.sec h2,.sec h3,.sec h4{text-align:left;text-wrap:balance;-webkit-hyphens:manual;hyphens:manual}
+.hero p{text-align:left;hyphens:manual}
+/* Okuma ölçüsü: uzun satırlar dağınık durmasın */
+.lead,.prof-t p,#research>.wrap>p,#tools>.wrap>p,#talks>.wrap>p{max-width:72ch}
+@media (max-width:520px){.sec p,.sec dd,.sec li{hyphenate-limit-chars:6 3 2}}
