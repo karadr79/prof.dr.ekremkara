@@ -518,3 +518,28 @@ ol.ra li::before{content:counter(r);display:block;font-family:"Source Serif 4",G
 @media (max-width:700px){.gc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tnav::-webkit-scrollbar{display:none}
 @media (min-width:1100px) and (max-width:1320px){.tnav a{padding:8px 7px;font-size:14px}}
+
+/* NephCase tanıtımı: sayfanın içerik sütunuyla aynı genişlik ve ölçek */
+.feat{width:auto;margin:0 0 40px;border-width:4px;border-radius:18px;box-shadow:0 14px 40px rgba(15,52,99,.22)}
+.feat:hover{transform:none;box-shadow:0 16px 46px rgba(15,52,99,.3)}
+@media (min-width:861px){
+ .feat{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 32px;padding:28px}
+ .feat-img{border-width:3px;border-radius:14px}
+ .feat-img img{position:absolute;inset:0;min-height:0}
+ .feat-k{font-size:13.5px;padding:6px 14px;margin-bottom:10px}
+ .feat h3{font-size:clamp(28px,3vw,36px);line-height:1.12;margin-bottom:8px}
+ .nc-sub{font-size:15.5px;margin-bottom:14px}
+ .nc-case{padding:16px 18px;border-width:2px;margin-bottom:16px}
+ .nc-ct{font-size:15.5px}.nc-q{font-size:16px}.nc-cf{font-size:14px}
+ .nc-ch{min-height:42px;padding:0 14px;font-size:14.5px}
+ .feat-t{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center;align-content:center}
+ .feat-t>*{grid-column:1/-1}.feat-k{justify-self:start}
+ .feat-t>.feat-s{grid-column:1;margin:0;max-width:none;gap:10px}.feat-t>.feat-cta{grid-column:2}
+ .feat-s li{padding:10px 14px;border-width:2px}.feat-s b{font-size:26px}.feat-s span{font-size:13.5px}
+ .feat .go{min-height:50px;padding:0 22px;font-size:16px;border-width:2px}
+ .feat-f{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feat-f li{padding:14px 16px;border-width:1px}
+ .feat-f h4{font-size:16px;margin-bottom:4px}.feat-f p{font-size:14px;line-height:1.5;text-align:left;hyphens:manual}
+ .nc-play{font-size:16px;padding:10px 20px 10px 10px}
+ .nc-pi{width:40px;height:40px}.nc-pi::after{left:15px;top:11px;border-left-width:14px;border-top-width:9px;border-bottom-width:9px}
+}
