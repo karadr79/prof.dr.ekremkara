@@ -176,3 +176,25 @@
   function hepsi() { document.querySelectorAll(SEC).forEach(function (el) { if (!el.closest(NO)) isle(el); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hepsi); else hepsi();
 })();
+
+/* Ziyaret istatistikleri (GoatCounter herkese açık sayaç) */
+(function () {
+  var box = document.querySelector('.gc-stats'); if (!box) return;
+  var site = box.getAttribute('data-gc-site');
+  function gun(d) { var y = d.getFullYear(), m = ('0' + (d.getMonth() + 1)).slice(-2), g = ('0' + d.getDate()).slice(-2); return y + '-' + m + '-' + g; }
+  var bugun = new Date(), q = {
+    d1: '?start=' + gun(bugun),
+    d7: '?start=' + gun(new Date(bugun - 6 * 864e5)),
+    d30: '?start=' + gun(new Date(bugun - 29 * 864e5)),
+    all: ''
+  };
+  var tr = (document.documentElement.lang || '').slice(0, 2) === 'tr', ok = false;
+  Object.keys(q).forEach(function (k) {
+    var el = box.querySelector('[data-gc="' + k + '"]'); if (!el) return;
+    fetch(site + '/counter/TOTAL.json' + q[k]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var n = parseInt(String(j.count || '0').replace(/[^0-9]/g, ''), 10) || 0;
+      el.textContent = n.toLocaleString(tr ? 'tr-TR' : 'en-GB');
+      if (!ok) { ok = true; var w = document.querySelector('[data-gc-wait]'); if (w) w.hidden = true; }
+    }).catch(function () {});
+  });
+})();

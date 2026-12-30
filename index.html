@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="site.css?v=20261230i">
+<link rel="stylesheet" href="site.css?v=20261230j">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
@@ -37,6 +37,7 @@
 <a href="#araclar">Klinik araçlar</a>
 <a href="#egitim">Eğitim</a>
 <a href="#hizmet">Hizmet</a>
+<a href="#istatistik">İstatistik</a>
 <a href="#iletisim">İletişim</a>
 <a class="lang" href="en.html">English</a>
 </nav>
@@ -45,7 +46,7 @@
 <header>
 <div class="topbar"><div class="wrap tb">
 <div class="tb-l"><button type="button" class="sbtn" id="sb-ac" aria-controls="yanmenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button><a class="brand" href="#top">Prof. Dr. Ekrem Kara</a></div>
-<nav class="tnav" aria-label="Bölümler"><a href="#profil">Profil</a><a href="#guncel">Güncel</a><a href="#kariyer">Kariyer</a><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#sunumlar">Sunumlar</a><a href="#araclar">Klinik araçlar</a><a href="#egitim">Eğitim</a><a href="#hizmet">Hizmet</a><a href="#iletisim">İletişim</a></nav>
+<nav class="tnav" aria-label="Bölümler"><a href="#profil">Profil</a><a href="#guncel">Güncel</a><a href="#kariyer">Kariyer</a><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#sunumlar">Sunumlar</a><a href="#araclar">Klinik araçlar</a><a href="#egitim">Eğitim</a><a href="#hizmet">Hizmet</a><a href="#istatistik">İstatistik</a><a href="#iletisim">İletişim</a></nav>
 <div class="tbar-r"><button type="button" class="tema" id="tema" aria-label="Tema: Otomatik. Değiştirmek için dokunun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span class="tl">Otomatik</span></button><a class="lng" href="en.html" hreflang="en" lang="en">EN</a></div>
 </div></div>
 <div class="hero" id="top"><div class="wrap hero-g">
@@ -374,6 +375,15 @@
 </div>
 </section>
 
+<section class="sec" id="istatistik"><div class="wrap">
+<p class="lab">İstatistik</p>
+<h2>Site istatistikleri</h2>
+<p class="lead">Bu sitenin ziyaret sayıları. Ziyaretler çerez kullanılmadan ve kişisel veri toplanmadan sayılır (GoatCounter).</p>
+<ul class="gc-stats" data-gc-site="https://ekremkara.goatcounter.com"><li><b data-gc="d1">–</b><span>Bugün</span></li><li><b data-gc="d7">–</b><span>Son 7 gün</span></li><li><b data-gc="d30">–</b><span>Son 30 gün</span></li><li><b data-gc="all">–</b><span>Toplam</span></li></ul>
+<p class="gc-note" data-gc-wait>Sayım başladığında rakamlar burada görünecek.</p>
+<p><a class="more" href="https://ekremkara.goatcounter.com" target="_blank" rel="noopener">Ayrıntılı istatistikler</a></p>
+</div></section>
+
 <footer id="iletisim">
 <div class="wrap">
 <p class="serif" style="color:var(--ink);font-size:17px;margin-bottom:8px">Prof. Dr. Ekrem Kara</p>
@@ -438,6 +448,7 @@ new IntersectionObserver(function(e){ad.classList.toggle('on',!e[0].isIntersecti
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id));}});},{rootMargin:'-45% 0px -50% 0px'});S.forEach(x=>io.observe(x));}}
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
-<script src="site.js?v=20261230i" defer></script>
+<script src="site.js?v=20261230j" defer></script>
+<script data-goatcounter="https://ekremkara.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
