@@ -447,3 +447,52 @@ ol.ra li::before{content:counter(r);display:block;font-family:"Source Serif 4",G
 @media (max-width:640px){:is(#haftalik-hasta,#weekly-patient)>ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}:is(#haftalik-hasta,#weekly-patient) li .it-b span{display:none}}
 @media (min-width:861px){.nc-play{top:34%}}
 @media (max-width:860px){.nc-play{top:32%}}
+
+/* NephCase: uygulamanın kendi paleti (hastane mavisi, mercan, altın) ve geniş, büyük yerleşim */
+.feat{--nc1:#0f3463;--nc2:#1a56a0;--nc3:#2a6fc4;--ncm:#f7d3c7;--ncb:#e07a5f;--ncg:#f2c35b;--nct:#e4eefb;
+  width:min(1440px,calc(100vw - 32px));margin-left:calc(50% - min(720px,calc(50vw - 16px)));margin-bottom:56px;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);
+  padding:clamp(22px,4vw,56px);border:5px solid var(--ncb);border-radius:24px;
+  background:linear-gradient(135deg,var(--nc1) 0%,#173f78 40%,var(--nc2) 75%,var(--nc3) 100%);
+  box-shadow:0 0 0 8px rgba(224,122,95,.16),0 30px 80px rgba(15,52,99,.38)}
+.feat:hover{box-shadow:0 0 0 8px rgba(224,122,95,.24),0 36px 90px rgba(15,52,99,.45)}
+.feat::before{background:radial-gradient(circle,rgba(242,195,91,.22),rgba(242,195,91,0) 70%)}
+.feat::after{background:radial-gradient(circle,rgba(127,203,162,.22),rgba(127,203,162,0) 70%)}
+.feat-img{border:5px solid var(--ncb);border-radius:16px}
+@media (min-width:861px){.feat-img img{min-height:520px}}
+.feat-k{background:var(--ncb);font-size:15px;padding:7px 16px}
+.feat h3{font-size:clamp(32px,4.2vw,56px);line-height:1.05;margin-bottom:12px}
+.nc-sub{font-size:17.5px;line-height:1.55;color:var(--nct);max-width:60ch}
+.nc-case{padding:22px 24px;border:3px dashed var(--ncb);background:rgba(8,26,52,.45)}
+.nc-cl{font-size:14px;color:var(--ncg)}
+.nc-ct{font-size:18px}
+.nc-q{font-size:19px}
+.nc-ch{min-height:48px;padding:0 18px;font-size:16px;border:2px solid var(--ncm);border-radius:12px}
+.nc-ch:hover{background:var(--ncb);border-color:var(--ncb)}
+.nc-cf{color:var(--ncm);font-size:15px}
+.feat-s{max-width:420px}
+.feat-s li{border:3px solid var(--ncg);padding:16px}
+.feat-s b{color:var(--ncg);font-size:40px}
+.feat-s span{color:var(--nct);font-size:14.5px}
+.feat .go{background:var(--ncb);border:3px solid var(--ncm);min-height:56px;padding:0 30px;font-size:18px;box-shadow:0 10px 26px rgba(224,122,95,.4)}
+.feat .go:hover{background:#fff;color:var(--nc1)}
+.feat-f{gap:16px}
+.feat-f li{padding:22px 24px;border:3px solid rgba(247,211,199,.75);background:rgba(255,255,255,.07)}
+.feat-f h4{font-size:18.5px;color:var(--ncg)}
+.feat-f p{font-size:15.5px;color:#eaf1fb}
+.feat-n{font-size:14px;color:#c7d8f0}
+.nc-play{background:var(--ncb);font-size:19px;padding:14px 26px 14px 14px}
+.nc-pi{width:48px;height:48px}.nc-pi::after{left:18px;top:13px;border-left:16px solid var(--ncb);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.nc-mon{font-size:14px;padding:8px 14px}
+:root[data-theme="dark"] .feat{--nc1:#0b2748;--nc2:#154a8a;--nc3:#1f5ea8}
+/* Güncel bölümündeki duyuru: aynı palet */
+.ncban{background:linear-gradient(120deg,#0f3463,#1a56a0 70%,#2a6fc4);border:4px solid #e07a5f;padding:18px;grid-template-columns:200px minmax(0,1fr) auto}
+.ncban img{width:200px;height:125px;border:3px solid #e07a5f}
+.ncban .nb-k{background:#e07a5f}
+.ncban .nb-t{font-size:21px}
+.ncban .nb-d{color:#e4eefb;font-size:15.5px}
+:is(#guncel,#current) .ncban a:not(.go){color:#f2c35b}
+:is(#guncel,#current) .ncban .go{background:#e07a5f;border:2px solid #f7d3c7;min-height:48px;padding:0 22px;font-size:16px}
+@media (max-width:700px){.ncban{grid-template-columns:110px minmax(0,1fr)}.ncban img{width:110px;height:70px}.nb-a{grid-column:1/-1}.feat{border-width:4px;border-radius:18px}.nc-play{font-size:15px;padding:10px 18px 10px 10px}.nc-pi{width:36px;height:36px}.nc-pi::after{left:14px;top:10px;border-left-width:12px;border-top-width:8px;border-bottom-width:8px}}
+@media (max-width:860px){.feat{grid-template-columns:1fr;padding:18px}.feat-img img{aspect-ratio:16/10;height:auto;min-height:0;object-position:0% 50%}.feat h3{font-size:clamp(28px,8vw,36px)}.feat-s{grid-template-columns:repeat(2,minmax(0,1fr))!important}.feat-s b{font-size:32px}.nc-ct{font-size:16.5px}.nc-q{font-size:17.5px}.nc-ch{font-size:15px}}
+@media (max-width:860px){.nc-play{top:42%}}
