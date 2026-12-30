@@ -496,3 +496,15 @@ ol.ra li::before{content:counter(r);display:block;font-family:"Source Serif 4",G
 @media (max-width:700px){.ncban{grid-template-columns:110px minmax(0,1fr)}.ncban img{width:110px;height:70px}.nb-a{grid-column:1/-1}.feat{border-width:4px;border-radius:18px}.nc-play{font-size:15px;padding:10px 18px 10px 10px}.nc-pi{width:36px;height:36px}.nc-pi::after{left:14px;top:10px;border-left-width:12px;border-top-width:8px;border-bottom-width:8px}}
 @media (max-width:860px){.feat{grid-template-columns:1fr;padding:18px}.feat-img img{aspect-ratio:16/10;height:auto;min-height:0;object-position:0% 50%}.feat h3{font-size:clamp(28px,8vw,36px)}.feat-s{grid-template-columns:repeat(2,minmax(0,1fr))!important}.feat-s b{font-size:32px}.nc-ct{font-size:16.5px}.nc-q{font-size:17.5px}.nc-ch{font-size:15px}}
 @media (max-width:860px){.nc-play{top:42%}}
+
+/* Güncel: NephCase duyurusu dikdörtgen kart */
+.ncban{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"g t" "g a";align-items:center;column-gap:clamp(18px,3vw,36px);row-gap:16px;padding:clamp(16px,2.2vw,26px);margin-top:28px;border-radius:20px}
+.ncban img{grid-area:g;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0% 50%;border-radius:14px}
+.ncban>div{grid-area:t;align-self:end;display:flex;flex-direction:column;gap:10px}
+.ncban .nb-t{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:600}
+.ncban .nb-d{font-size:16.5px;line-height:1.55}
+.ncban .nb-a{grid-area:a;align-self:start;gap:12px 18px}
+:is(#guncel,#current) .ncban .go{min-height:52px;padding:0 26px;font-size:17px}
+:is(#guncel,#current) .ncban a:not(.go){font-size:16px}
+@media (max-width:760px){.ncban{grid-template-columns:1fr;grid-template-areas:"g" "t" "a"}.ncban .nb-t{font-size:24px}}
+:is(#guncel,#current) .ncban p{text-align:left!important;hyphens:manual!important}

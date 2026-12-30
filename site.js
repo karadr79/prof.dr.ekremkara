@@ -162,7 +162,7 @@
     return out + w.slice(last);
   }
   var SEC = '.sec p,.sec dd,.sec li,.sec figcaption span,#guncel p,footer p';
-  var NO = '.lab,.kicker,.tagh,.pills,.tags,.chips,.fn,.src,.legend,.jl,.cv .y,.talks .y,.feat-s,.feat-k,.tv-k,.tv-t,.nb-k,.nb-t,.nb-a,.itools,.more,.sel .jr,a.go,.al,.tnav,.sb,code,pre';
+  var NO = '.ncban,.nc-case,.nc-sub,.lab,.kicker,.tagh,.pills,.tags,.chips,.fn,.src,.legend,.jl,.cv .y,.talks .y,.feat-s,.feat-k,.tv-k,.tv-t,.nb-k,.nb-t,.nb-a,.itools,.more,.sel .jr,a.go,.al,.tnav,.sb,code,pre';
   function isle(el) {
     var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = tw.nextNode())) list.push(n);
