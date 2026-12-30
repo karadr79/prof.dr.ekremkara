@@ -371,3 +371,32 @@ ol.ra li::before{content:counter(r);display:block;font-family:"Source Serif 4",G
 /* Okuma ölçüsü: uzun satırlar dağınık durmasın */
 .lead,.prof-t p,#research>.wrap>p,#tools>.wrap>p,#talks>.wrap>p{max-width:72ch}
 @media (max-width:520px){.sec p,.sec dd,.sec li{hyphenate-limit-chars:6 3 2}}
+
+/* NephCase: ayrı renk kimliği (koyu deniz yeşili, nane vurgusu) */
+.feat{--nc1:#0d4a47;--nc2:#14706a;--ncm:#bff0dc;--nct:#e9fbf4;position:relative;color:#fff;border:0;background:linear-gradient(135deg,var(--nc1) 0%,#0f5d58 55%,var(--nc2) 100%);box-shadow:0 18px 50px rgba(9,60,56,.28);padding:clamp(20px,3vw,36px);overflow:hidden}
+.feat::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(191,240,220,.22),rgba(191,240,220,0) 70%);pointer-events:none}
+.feat>*{position:relative}
+.feat-img{border:3px solid rgba(255,255,255,.18);box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.feat-k{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:var(--ncm);color:var(--nc1);font-weight:700;font-size:13.5px}
+.feat h3{color:#fff;font-size:clamp(26px,3vw,36px)}
+.feat-l{color:var(--nct)}
+.feat-s li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.feat-s b{color:var(--ncm)}
+.feat-s span{color:#d4efe6}
+.feat .go{background:var(--ncm);color:var(--nc1);font-size:15.5px;min-height:46px;padding:0 22px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.feat .go:hover{background:#fff;color:var(--nc1)}
+.feat-f li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.feat-f h4{color:var(--ncm)}
+.feat-f p{color:#e3f5ef}
+.feat-n{color:#b9dcd2}
+:root[data-theme="dark"] .feat{--nc1:#0a3b39;--nc2:#105a55}
+/* Güncel bölümündeki duyuru da aynı renkte */
+.ncban{background:linear-gradient(120deg,#0d4a47,#14706a);color:#fff;box-shadow:0 10px 30px rgba(9,60,56,.22)}
+.ncban .nb-k{display:inline-block;width:max-content;padding:3px 10px;border-radius:999px;background:#bff0dc;color:#0d4a47;font-weight:700}
+.ncban .nb-t{color:#fff;font-size:18px}
+.ncban .nb-d{color:#d4efe6}
+:is(#guncel,#current) .ncban a:not(.go){color:#bff0dc}
+:is(#guncel,#current) .ncban .go{background:#bff0dc;color:#0d4a47}
+:is(#guncel,#current) .ncban .go:hover{background:#fff}
+.ncban img{border:2px solid rgba(255,255,255,.2)}
+.ncban p{text-align:left}
