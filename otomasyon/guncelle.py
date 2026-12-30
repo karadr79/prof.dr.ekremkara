@@ -126,27 +126,39 @@ def arsive_tasi(s, seri, bilgi, en):
     blok = sayac_arttir(blok, r'(<details class="arsiv"><summary>[^<(]*)\((\d+)\)(</summary>)')
     return s[:a] + blok + s[b:]
 
-def hh_ekle(s, d, img, baslik, en):
-    kid = "weekly-patient" if en else "haftalik-hasta"
-    a = s.index(f'<div id="{kid}"')
-    ul = re.compile(r'<ul style="list-style:none;margin:0;padding:0;font-size:15px">(.*?)</ul>', re.S)
-    m = ul.search(s, a)
-    tarih_txt = en_tarih(d) if en else tr_tarih(d)
-    lis = LI_RE.findall(m.group(1))
-    kalan, eski = [], []
-    for li in lis:
-        (kalan if li_bilgi(li)["tarih"] == tarih_txt else eski).append(li)
+HH_N = 5  # haftalık hasta listesinde yan yana görünen görsel sayısı; fazlası arşive gider
+
+def hh_li(tarih_txt, baslik, img, en):
     dl_txt = "Download" if en else "İndir"
     alt = f"{baslik}, " + ("weekly patient information image (Turkish)" if en else "haftalık hasta bilgilendirme görseli")
-    yeni = son_li(tarih_txt, "", baslik, "View image" if en else "Görseli gör", img, alt, dl_txt)
-    yeni = yeni.replace("flex:1 1 280px", "flex:1 1 300px").replace("flex:0 0 100px", "flex:0 0 104px")
-    s = s[:m.start(1)] + "".join(kalan + [yeni]) + s[m.end(1):]
+    li = son_li(tarih_txt, "", baslik, "View image" if en else "Görseli gör", img, alt, dl_txt)
+    li = li.replace("flex:1 1 280px", "flex:1 1 300px").replace("flex:0 0 100px", "flex:0 0 104px")
+    return li.replace('<details class="ai" style="margin-top:4px">', '<details class="ai" open style="margin-top:4px">', 1)
+
+HH_UL = re.compile(r'<ul style="list-style:none;margin:0;padding:0;font-size:15px">(.*?)</ul>', re.S)
+HH_AR = re.compile(r'(<details class="arsiv"><summary>[^<(]*)\((\d+)\)(</summary><ul class="al">)')
+
+def hh_duzenle(s, en, lis):
+    """lis: en yeniden eskiye liste öğeleri. İlk HH_N listede kalır, fazlası arşivin başına gider."""
+    kid = "weekly-patient" if en else "haftalik-hasta"
+    a = s.index(f'<div id="{kid}"')
+    m = HH_UL.search(s, a)
+    kalan, eski = lis[:HH_N], lis[HH_N:]
+    s = s[:m.start(1)] + "".join(kalan) + s[m.end(1):]
     if eski:
-        arsiv = re.compile(r'(<details class="arsiv"><summary>[^<(]*)\((\d+)\)(</summary><ul class="al">)')
-        am = arsiv.search(s, a)
+        dl_txt = "Download" if en else "İndir"
+        am = HH_AR.search(s, a)
         ekle = "".join(arsiv_li(li_bilgi(li)["tarih"], li_bilgi(li)["baslik"], li_bilgi(li)["img"], dl_txt) for li in eski)
         s = s[:am.start()] + f"{am.group(1)}({int(am.group(2)) + len(eski)}){am.group(3)}" + ekle + s[am.end():]
     return s
+
+def hh_ekle(s, d, img, baslik, en):
+    kid = "weekly-patient" if en else "haftalik-hasta"
+    a = s.index(f'<div id="{kid}"')
+    m = HH_UL.search(s, a)
+    tarih_txt = en_tarih(d) if en else tr_tarih(d)
+    lis = LI_RE.findall(m.group(1))
+    return hh_duzenle(s, en, [hh_li(tarih_txt, baslik, img, en)] + lis)
 
 def main():
     p = argparse.ArgumentParser()
