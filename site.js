@@ -194,7 +194,7 @@
     fetch(site + '/counter/TOTAL.json' + q[k]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       var n = parseInt(String(j.count || '0').replace(/[^0-9]/g, ''), 10) || 0;
       el.textContent = n.toLocaleString(tr ? 'tr-TR' : 'en-GB');
-      if (!ok) { ok = true; var w = document.querySelector('[data-gc-wait]'); if (w) w.hidden = true; }
+      if (!ok) { ok = true; var w = document.querySelector('[data-gc-wait]'); if (w) w.hidden = true; var mo = document.querySelector('[data-gc-more]'); if (mo) mo.hidden = false; }
     }).catch(function () {});
   });
 })();
