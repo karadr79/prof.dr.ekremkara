@@ -9,3 +9,4 @@ Biçim: `YYYY-AA-GG | alan | konu` (cevap yazılmaz). Son 60 iş gününde sorul
 2026-12-28 | hipertansiyon | primer aldosteronizmde ilaç altında tarama yorumu, süpresyon testi gereksinimi ve lateralizasyon (cerrahi öncesi alt tip ayrımı)
 2026-12-29 | sıvı-elektrolit | SIAD'da sıvı kısıtlaması başarısızlığı: idrar/plazma elektrolit oranı, izotonik salin yanıtı ve ikinci basamak tedavi seçimi
 2026-12-30 | böbrek farmakolojisi | kronik lityum zehirlenmesinde ekstrakorporeal tedavi endikasyonu (EXTRIP ölçütleri) ve yöntem seçimi
+2026-12-31 | AKI | sirozda HRS-AKI: ICA-ADQI 2024 tanı ölçütleri ve hipoksemide vazokonstriktör seçimi
